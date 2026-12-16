@@ -7,6 +7,17 @@ Instructions for AI coding agents (Claude Code, Codex, Cursor, Copilot and other
 GharKosh is a finance tracker and budgeting platform for **personal, family and business** use. Everything belongs to a **workspace** (type: personal, family or business). Features are **modules** that are switched on per workspace type.
 
 - v1.0 ships **Personal + Family**. Business comes in 1.x. Don't build business features before 1.0 unless the maintainer asks for them.
+- **Clients:** the member app, the admin app and the website. A **WhatsApp channel** is planned for after Phase 11 (AI natural-language entry). Don't start it earlier.
+
+### WhatsApp channel (planned, not started)
+
+WhatsApp is **another client of the same backend, not a replacement for the apps**. Budgets, reports, exports, roles and 2FA still live in the apps.
+- Use the official **WhatsApp Business Platform (Cloud API)** only. Never use unofficial libraries that drive a personal number (whatsapp-web.js, Baileys): they break WhatsApp's terms and get numbers banned.
+- It's a thin `whatsapp` channel module: a FastAPI webhook that calls other modules' public services, behind a feature flag. It contains no business logic.
+- A phone number is linked to a user once, verified by OTP. Every message goes through the same permission checks as the API.
+- **Expense logging happens in a 1:1 chat with the bot**, never in a group. The bot parses the message with the `ai` module and the user confirms before anything is saved.
+- Alerts (budget 80%/100%, bills, settle-up) go to individuals. Group messages, if any, carry totals only, never one member's details.
+- Meta's API, pricing and group support change often. Check the current Cloud API docs before designing or building any of this.
 - Current progress is in [CHANGELOG.md](CHANGELOG.md). Read its `[Unreleased]` section and the "Current phase" comment before you start.
 
 ## This is a learning project
@@ -50,7 +61,7 @@ Each backend module (`services/api/src/gharkosh_api/modules/<name>/`) has: `rout
 1. **Money is never a float.** Store integer paise (`BIGINT`), use `Decimal` at the edges, and format only in the UI.
 2. **Module boundaries:** modules call each other only through their public `service` interfaces, never another module's models or repositories. import-linter (Python) and ESLint boundary rules (TS) enforce this.
 3. **Every workspace is isolated:** cross-workspace data access must be impossible, and tests must prove it.
-4. **The backend enforces all permissions.** The admin/member app split is about UX, not security.
+4. **The backend enforces all permissions.** The admin/member app split, and any messaging channel such as WhatsApp, is about UX, not security.
 5. **The API returns error codes, not English sentences.** Clients translate them.
 6. **No hard-coded user-facing strings** in the apps or website. Use `packages/i18n` keys (English is the source language, Hindi the first translation).
 7. **API types are generated** from FastAPI's OpenAPI schema into `packages/api-client`, never hand-written. A contract change updates the client in the same PR.

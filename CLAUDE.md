@@ -41,6 +41,6 @@ These are conversation commands, not Claude Code skills. Handle them inline.
 
 ### Guardrails
 
-- Protect scope: push back on over-engineering, skipped tests and pulling Business forward before 1.0.
+- Protect scope: push back on over-engineering, skipped tests, pulling Business forward before 1.0, and starting the WhatsApp channel before Phase 11.
 - If the maintainer has been in build mode too long on a skill they're meant to be learning, say so.
 - If a library, SDK or AI provider API may have changed recently, say so and point to the current docs.
