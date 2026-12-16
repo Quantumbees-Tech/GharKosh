@@ -1,0 +1,6 @@
+{
+  "format": "freeform",
+  "context": "GharKosh is a finance tracker and budgeting platform for **personal, family and business** use. Everything belongs to a **workspace** (type: personal, family or business).",
+  "maxTitleLength": 72,
+  "require2fa": true
+}
